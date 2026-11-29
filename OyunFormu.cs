@@ -22,6 +22,7 @@ public partial class OyunFormu : Form
         _oyun.Durum.EnYuksekSkor = _skorDeposu.Oku();
 
         OlaylariBagla();
+        DugmeyiYerlestir();
         DurumuYansit();
         oyunZamanlayicisi.Start();
     }
@@ -54,10 +55,19 @@ public partial class OyunFormu : Form
         _cizici.Ciz(e.Graphics, _oyun);
     }
 
-    /// <summary>Panel yeniden boyutlanırsa oyun alanı güncellenir.</summary>
+    /// <summary>Panel yeniden boyutlanırsa oyun alanı ve düğme konumu güncellenir.</summary>
     private void OyunAlani_Resize(object? sender, EventArgs e)
     {
         _oyun.AlaniDegistir(oyunAlani.ClientSize);
+        DugmeyiYerlestir();
+    }
+
+    /// <summary>"Yeni Oyun" düğmesini oyun alanının sağ alt köşesine yerleştirir.</summary>
+    private void DugmeyiYerlestir()
+    {
+        btnYeniOyun.Location = new Point(
+            Math.Max(8, oyunAlani.ClientSize.Width - btnYeniOyun.Width - 14),
+            Math.Max(8, oyunAlani.ClientSize.Height - btnYeniOyun.Height - 14));
     }
 
     // ----------------------- Kullanıcı girdisi -----------------------

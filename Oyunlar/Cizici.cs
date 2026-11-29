@@ -110,7 +110,7 @@ public class Cizici : IDisposable
             (int)(oyun.Alan.Width * 0.84),
             (int)(oyun.Alan.Height * 0.34));
 
-        using var perde = new SolidBrush(Color.FromArgb(150, 0, 0, 0));
+        using var perde = new SolidBrush(Color.FromArgb(70, 0, 0, 0));
         using var arka = new SolidBrush(Color.FromArgb(245, 255, 255, 255));
         using var kenar = new Pen(Color.FromArgb(55, 71, 79), 2f);
         using var koyu = new SolidBrush(Color.FromArgb(38, 50, 56));

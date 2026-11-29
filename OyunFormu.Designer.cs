@@ -43,8 +43,7 @@ partial class OyunFormu
 
         btnYeniOyun.Text = "Yeni Oyun (R)";
         btnYeniOyun.Size = new Size(120, 30);
-        btnYeniOyun.Location = new Point(360, 60);
-        btnYeniOyun.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnYeniOyun.Location = new Point(16, 16);
         btnYeniOyun.FlatStyle = FlatStyle.System;
         btnYeniOyun.TabStop = false;
 

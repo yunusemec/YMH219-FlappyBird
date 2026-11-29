@@ -1,4 +1,5 @@
 using FlappyBird.Oyunlar;
+using FlappyBird.Servisler;
 
 namespace FlappyBird;
 
@@ -9,12 +10,17 @@ namespace FlappyBird;
 public partial class OyunFormu : Form
 {
     private readonly Cizici _cizici = new();
-    private Oyun _oyun = null!;
+    private readonly SkorDeposu _skorDeposu = new();
+    private readonly Oyun _oyun;
 
     public OyunFormu()
     {
         InitializeComponent();
         _oyun = new Oyun(oyunAlani.ClientSize);
+
+        // Önceki oturumlardan kalan rekoru yükle.
+        _oyun.Durum.EnYuksekSkor = _skorDeposu.Oku();
+
         OlaylariBagla();
         DurumuYansit();
         oyunZamanlayicisi.Start();
@@ -92,8 +98,17 @@ public partial class OyunFormu : Form
 
     // ----------------------- Durum göstergesi -----------------------
 
+    /// <summary>Oyun bittiğinde rekor kırıldıysa dosyaya yazılır.</summary>
     private void Oyun_OyunBitti(object? sender, EventArgs e)
     {
+        if (_oyun.Durum.RekorKirildi && !_skorDeposu.Yaz(_oyun.Durum.EnYuksekSkor))
+        {
+            // Rekor kaydedilemese bile oyun devam eder; kullanıcı durum şeridinden görür.
+            durumEtiketi.Text = _skorDeposu.SonHata ?? "Rekor kaydedilemedi.";
+            durumEtiketi.ForeColor = Color.FromArgb(183, 28, 28);
+            return;
+        }
+
         DurumuYansit();
     }
 
